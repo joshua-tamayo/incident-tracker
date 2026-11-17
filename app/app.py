@@ -3,6 +3,7 @@ import os
 import psycopg
 from flask import Flask, jsonify, request
 from stats import compute_stats
+from psycopg.rows import dict_row
 
 app = Flask(__name__)
 
