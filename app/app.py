@@ -2,7 +2,7 @@ import os
 
 import psycopg
 from flask import Flask, jsonify, request
-from psycopg.rows import dict_row
+from stats import compute_stats
 
 app = Flask(__name__)
 
@@ -111,5 +111,8 @@ def delete_incident(incident_id):
     return "", 204
 
 
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+@app.get("/stats")
+def stats():
+    with get_conn() as conn:
+        rows = conn.execute("SELECT * FROM incidents").fetchall()
+    return jsonify(compute_stats(rows)), 200
