@@ -29,6 +29,14 @@ resource "aws_instance" "app" {
   user_data                            = file("${path.module}/user_data.sh")
   user_data_replace_on_change          = true
 
+  depends_on = [
+    aws_ssm_parameter.db_password,
+    aws_ssm_parameter.schema_sql,
+    aws_iam_role_policy.read_config,
+    aws_iam_role_policy.ecr_pull,
+    aws_iam_role_policy_attachment.ssm_core,
+  ]
+
   # Standard credits: no surprise CPU-credit charges
   credit_specification {
     cpu_credits = "standard"
@@ -56,3 +64,4 @@ resource "aws_instance" "app" {
 
   tags = { Name = "${var.project}-app" }
 }
+
