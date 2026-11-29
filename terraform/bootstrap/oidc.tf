@@ -1,6 +1,7 @@
 # ---- GitHub Actions -> AWS via OIDC (no stored keys) ----
 locals {
-  github_repo = "joshua-tamayo/incident-tracker"
+  # GitHub now puts the numeric owner ID and repo ID into the OIDC "sub" claim.
+  github_sub = "repo:joshua-tamayo@283389977/incident-tracker@1450195137:ref:refs/heads/main"
 }
 
 data "aws_caller_identity" "oidc" {}
@@ -23,7 +24,7 @@ resource "aws_iam_role" "github_actions" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:${local.github_repo}:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = local.github_sub
         }
       }
     }]
