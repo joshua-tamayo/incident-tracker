@@ -70,7 +70,7 @@ resource "aws_iam_role_policy" "github_actions" {
         Action   = "ssm:SendCommand"
         Resource = "arn:aws:ec2:${var.region}:${data.aws_caller_identity.oidc.account_id}:instance/*"
         Condition = {
-          StringEquals = { "ec2:ResourceTag/Project" = var.project }
+          StringEquals = { "ssm:resourceTag/Project" = var.project }
         }
       },
       {
