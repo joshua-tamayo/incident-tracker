@@ -81,8 +81,42 @@
     {
         "pushed": "2026-12-13T19:57:22.775000+08:00",
         "tags": [
-            "latest",
             "bbcdd57504d911ff35d2a69825a90fffd1acdcfa"
+        ],
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-13T20:32:14.730000+08:00",
+        "tags": null,
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-13T20:32:14.743000+08:00",
+        "tags": null,
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-13T20:32:15.321000+08:00",
+        "tags": [
+            "5b9b6817405b0c098920513feb4e6b38baa56209"
+        ],
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-13T20:39:11.955000+08:00",
+        "tags": null,
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-13T20:39:11.979000+08:00",
+        "tags": null,
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-13T20:39:12.563000+08:00",
+        "tags": [
+            "latest",
+            "22cf7cf50b9ef0165b2e81b49d5554b23e1c99a8"
         ],
         "scan": null
     }

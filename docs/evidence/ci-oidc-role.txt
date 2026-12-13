@@ -12,11 +12,70 @@ arn:aws:iam::<ACCOUNT_ID>:oidc-provider/token.actions.githubusercontent.com
             "Action": "sts:AssumeRoleWithWebIdentity",
             "Condition": {
                 "StringEquals": {
-                    "token.actions.githubusercontent.com:sub": "repo:joshua-tamayo@<OWNER_ID>/incident-tracker@<REPO_ID>:ref:refs/heads/main",
-                    "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+                    "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+                    "token.actions.githubusercontent.com:sub": "repo:joshua-tamayo@<OWNER_ID>/incident-tracker@<REPO_ID>:ref:refs/heads/main"
                 }
             }
         }
     ]
 }
 # CI role permissions
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": "ecr:GetAuthorizationToken",
+            "Effect": "Allow",
+            "Resource": "*",
+            "Sid": "EcrLogin"
+        },
+        {
+            "Action": [
+                "ecr:BatchCheckLayerAvailability",
+                "ecr:InitiateLayerUpload",
+                "ecr:UploadLayerPart",
+                "ecr:CompleteLayerUpload",
+                "ecr:PutImage",
+                "ecr:BatchGetImage",
+                "ecr:GetDownloadUrlForLayer"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:ecr:ap-southeast-1:<ACCOUNT_ID>:repository/incident-tracker",
+            "Sid": "EcrPushOurRepoOnly"
+        },
+        {
+            "Action": "ssm:SendCommand",
+            "Effect": "Allow",
+            "Resource": "arn:aws:ssm:ap-southeast-1::document/AWS-RunShellScript",
+            "Sid": "SsmRunShellScriptDocument"
+        },
+        {
+            "Action": "ssm:SendCommand",
+            "Condition": {
+                "StringEquals": {
+                    "ssm:resourceTag/Project": "incident-tracker"
+                }
+            },
+            "Effect": "Allow",
+            "Resource": "arn:aws:ec2:ap-southeast-1:<ACCOUNT_ID>:instance/*",
+            "Sid": "SsmSendOnlyToTaggedInstances"
+        },
+        {
+            "Action": [
+                "ssm:GetCommandInvocation",
+                "ssm:ListCommandInvocations",
+                "ssm:ListCommands",
+                "ssm:DescribeInstanceInformation"
+            ],
+            "Effect": "Allow",
+            "Resource": "*",
+            "Sid": "SsmReadResults"
+        },
+        {
+            "Action": "ec2:DescribeInstances",
+            "Effect": "Allow",
+            "Resource": "*",
+            "Sid": "FindInstances"
+        }
+    ]
+}
