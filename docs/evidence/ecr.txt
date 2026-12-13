@@ -1,0 +1,96 @@
+# ECR images pushed by CI (tags are commit SHAs plus latest)
+[
+    {
+        "pushed": "2026-11-29T16:22:45.374000+08:00",
+        "tags": null,
+        "scan": null
+    },
+    {
+        "pushed": "2026-11-29T16:22:45.390000+08:00",
+        "tags": null,
+        "scan": null
+    },
+    {
+        "pushed": "2026-11-29T16:22:45.991000+08:00",
+        "tags": [
+            "036951743bdc461bc769ef1c02d97f50604270e5"
+        ],
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-07T22:00:24.260000+08:00",
+        "tags": null,
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-07T22:00:24.270000+08:00",
+        "tags": null,
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-07T22:00:24.798000+08:00",
+        "tags": [
+            "89c9412d6632d84bcf30cdbcde3325975a60e9a6"
+        ],
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-13T19:50:55.811000+08:00",
+        "tags": null,
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-13T19:50:55.822000+08:00",
+        "tags": null,
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-13T19:50:56.362000+08:00",
+        "tags": [
+            "83897c4d5a04be96a814ffaa9f733476c70690d6"
+        ],
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-13T19:55:12.340000+08:00",
+        "tags": null,
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-13T19:55:12.370000+08:00",
+        "tags": null,
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-13T19:55:12.964000+08:00",
+        "tags": [
+            "5294c084ed0829db5ef1079fccad9219a8644803"
+        ],
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-13T19:57:22.092000+08:00",
+        "tags": null,
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-13T19:57:22.132000+08:00",
+        "tags": null,
+        "scan": null
+    },
+    {
+        "pushed": "2026-12-13T19:57:22.775000+08:00",
+        "tags": [
+            "latest",
+            "bbcdd57504d911ff35d2a69825a90fffd1acdcfa"
+        ],
+        "scan": null
+    }
+]
+# Repository settings
+{
+    "scanOnPush": true,
+    "tagMutability": "MUTABLE"
+}
+# Lifecycle policy
+{"rules":[{"rulePriority":1,"description":"Keep only the last 5 images","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":5},"action":{"type":"expire"}}]}
