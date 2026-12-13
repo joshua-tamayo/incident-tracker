@@ -4,37 +4,7 @@
 
 All server access goes through AWS Systems Manager. The security group has zero inbound rules, and the only outbound traffic allowed is HTTPS (port 443) through the internet gateway.
 
-```mermaid
-flowchart LR
-  dev["Developer laptop<br/>Git Bash, Terraform, AWS CLI"]
-  gh["GitHub repository<br/>GitHub Actions"]
-  subgraph aws["AWS account, region ap-southeast-1"]
-    iam["IAM OIDC provider<br/>and CI role"]
-    ecr["ECR repository<br/>incident-tracker"]
-    s3["S3 bucket<br/>Terraform state"]
-    ssm["Systems Manager<br/>Run Command and sessions"]
-    ps["Parameter Store<br/>db_password, schema_sql"]
-    subgraph vpc["VPC 10.20.0.0/16"]
-      igw["Internet gateway"]
-      subgraph subnet["Public subnet"]
-        subgraph ec2["EC2 t3.micro<br/>security group: 0 inbound, 443 outbound"]
-          app["app container<br/>Flask and gunicorn<br/>127.0.0.1:5000"]
-          db["db container<br/>Postgres 16"]
-        end
-      end
-    end
-  end
-  dev -->|"Terraform state"| s3
-  dev -->|"port-forward tunnel and Run Command"| ssm
-  gh -->|"OIDC token"| iam
-  gh -->|"push image"| ecr
-  gh -->|"deploy command"| ssm
-  ssm -->|"SSM agent"| ec2
-  ec2 -->|"pull image"| ecr
-  ec2 -->|"read secrets at boot"| ps
-  ec2 -->|"all egress"| igw
-  app -->|"private Docker network"| db
-```
+![Incident Tracker AWS architecture](diagrams/architecture.svg)
 
 Notes:
 
@@ -45,15 +15,7 @@ Notes:
 
 ## CI/CD flow
 
-```mermaid
-flowchart LR
-  push["Push to main<br/>or manual run"] --> test["test job<br/>Docker build, test stage"]
-  test --> build["build-push job<br/>assume role via OIDC<br/>build and push the image<br/>tags: commit SHA and latest"]
-  build --> deploy["deploy job<br/>find a running instance<br/>tagged for this project"]
-  deploy -->|"none found"| skip["Skip cleanly"]
-  deploy -->|"found"| run["SSM Run Command<br/>pull the image and<br/>replace the app container"]
-  run --> gate["Health gate<br/>fail unless the health<br/>endpoint returns 200"]
-```
+![Incident Tracker CI/CD flow](diagrams/ci-cd.svg)
 
 Notes:
 

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 820" width="1320" height="820" font-family="Arial, Helvetica, sans-serif">
+<title>Incident Tracker AWS architecture</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/></marker>
+<style>
+.cap{font-size:12px;fill:#232F3E;text-anchor:middle}
+.capb{font-size:13px;font-weight:bold;fill:#232F3E;text-anchor:middle}
+.capr{font-size:12px;fill:#232F3E;text-anchor:end}
+.lbl{font-size:11px;fill:#545B64}
+.tile text{font-size:15px;font-weight:bold;fill:#fff;text-anchor:middle}
+.ln{stroke:#232F3E;stroke-width:1.6;fill:none;marker-end:url(#a)}
+</style>
+</defs>
+<rect width="1320" height="820" fill="#fff"/>
+<text x="30" y="40" font-size="20" font-weight="bold" fill="#232F3E">Incident Tracker: AWS architecture</text>
+
+<rect x="220" y="70" width="1070" height="700" fill="none" stroke="#232F3E" stroke-width="2"/>
+<rect x="220" y="70" width="110" height="26" fill="#232F3E"/>
+<text x="232" y="88" fill="#fff" font-size="13" font-weight="bold">AWS Cloud</text>
+<rect x="240" y="110" width="1030" height="640" fill="none" stroke="#00A4A6" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="256" y="132" font-size="13" font-weight="bold" fill="#00A4A6">Region ap-southeast-1 (Singapore)</text>
+
+<rect x="520" y="170" width="720" height="560" fill="none" stroke="#8C4FFF" stroke-width="2"/>
+<text x="540" y="196" font-size="13" font-weight="bold" fill="#8C4FFF">VPC 10.20.0.0/16</text>
+<rect x="560" y="240" width="640" height="450" fill="#F2F6E8" fill-opacity="0.6" stroke="#7AA116" stroke-width="2"/>
+<text x="580" y="262" font-size="13" font-weight="bold" fill="#5B7F0E">Public subnet</text>
+<rect x="584" y="272" width="592" height="406" fill="none" stroke="#DD344C" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="600" y="672" font-size="11" fill="#DD344C">Security group: 0 inbound rules, outbound 443 only</text>
+<rect x="600" y="290" width="560" height="370" fill="#fff" stroke="#ED7100" stroke-width="2"/>
+<g class="tile"><rect x="612" y="302" width="40" height="40" rx="4" fill="#ED7100"/><text x="632" y="327" style="font-size:12px">EC2</text></g>
+<text x="664" y="320" font-size="13" font-weight="bold" fill="#232F3E">EC2 t3.micro, Amazon Linux 2023</text>
+<text x="664" y="337" class="lbl" style="stroke:none">IMDSv2 required, encrypted gp3 root volume, self-terminates after 5 hours</text>
+<rect x="640" y="360" width="480" height="240" fill="none" stroke="#879196" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="656" y="380" class="lbl" style="stroke:none">Docker network: incident-net</text>
+<rect x="670" y="410" width="190" height="150" rx="6" fill="#FFF8F1" stroke="#ED7100" stroke-width="1.5"/>
+<text x="765" y="438" class="capb">app container</text>
+<text x="765" y="462" class="cap">Flask + gunicorn</text>
+<text x="765" y="480" class="cap">non-root user (uid 10001)</text>
+<text x="765" y="498" class="cap">published on 127.0.0.1:5000</text>
+<text x="765" y="516" class="cap">health check built in</text>
+<rect x="900" y="410" width="190" height="150" rx="6" fill="#FFF8F1" stroke="#ED7100" stroke-width="1.5"/>
+<text x="995" y="438" class="capb">db container</text>
+<text x="995" y="462" class="cap">Postgres 16 (alpine)</text>
+<text x="995" y="480" class="cap">volume: pgdata</text>
+<text x="995" y="498" class="cap">schema loaded at first boot</text>
+<path class="ln" d="M860,485 H900"/>
+<rect x="865" y="465" width="31" height="16" fill="#fff"/><text x="880" y="476" class="lbl" style="text-anchor:middle">5432</text>
+<rect x="640" y="624" width="130" height="28" rx="14" fill="#E7157B"/>
+<text x="705" y="643" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">SSM agent</text>
+
+<g class="tile"><rect x="74" y="170" width="56" height="56" rx="4" fill="#24292F"/><text x="102" y="204">GH</text></g>
+<text x="102" y="244" class="capb">GitHub repository</text>
+<text x="102" y="260" class="cap">Actions CI/CD</text>
+<g class="tile"><rect x="74" y="390" width="56" height="56" rx="4" fill="#232F3E"/><text x="102" y="424">PC</text></g>
+<text x="102" y="464" class="capb">Developer laptop</text>
+<text x="102" y="480" class="cap">Git Bash, Terraform,</text>
+<text x="102" y="494" class="cap">AWS CLI</text>
+
+<g class="tile"><rect x="290" y="170" width="56" height="56" rx="4" fill="#DD344C"/><text x="318" y="204">IAM</text></g>
+<text x="318" y="244" class="capb">IAM OIDC provider</text>
+<text x="318" y="260" class="cap">and CI role (main only)</text>
+<g class="tile"><rect x="290" y="280" width="56" height="56" rx="4" fill="#ED7100"/><text x="318" y="314">ECR</text></g>
+<text x="318" y="354" class="capb">ECR repository</text>
+<text x="318" y="370" class="cap">scan on push</text>
+<g class="tile"><rect x="290" y="390" width="56" height="56" rx="4" fill="#7AA116"/><text x="318" y="424">S3</text></g>
+<text x="318" y="464" class="capb">S3 state bucket</text>
+<text x="318" y="480" class="cap">versioned, encrypted</text>
+<g class="tile"><rect x="290" y="500" width="56" height="56" rx="4" fill="#E7157B"/><text x="318" y="534">PS</text></g>
+<text x="318" y="574" class="capb">Parameter Store</text>
+<text x="318" y="590" class="cap">db_password, schema_sql</text>
+<g class="tile"><rect x="290" y="610" width="56" height="56" rx="4" fill="#E7157B"/><text x="318" y="644">SSM</text></g>
+<text x="318" y="684" class="capb">Systems Manager</text>
+<text x="318" y="700" class="cap">Run Command, sessions</text>
+
+<g class="tile"><rect x="1160" y="146" width="48" height="48" rx="4" fill="#8C4FFF"/><text x="1184" y="176" style="font-size:13px">IGW</text></g>
+<rect x="1046" y="150" width="108" height="17" fill="#fff"/><text x="1150" y="162" class="capr">Internet gateway</text>
+<rect x="1034" y="166" width="120" height="17" fill="#fff"/><text x="1150" y="178" class="capr">HTTPS 443 out only</text>
+
+<path class="ln" d="M130,190 H290"/><rect x="171" y="172" width="65" height="16" fill="#fff"/><text x="204" y="183" class="lbl" style="text-anchor:middle">OIDC token</text>
+<path class="ln" d="M130,222 H200 V300 H290"/><rect x="202" y="307" width="65" height="16" fill="#fff"/><text x="206" y="318" class="lbl">push image</text>
+<path class="ln" d="M130,418 H290"/><rect x="128" y="399" width="94" height="16" fill="#fff"/><text x="132" y="410" class="lbl">Terraform state</text>
+<path class="ln" d="M102,500 V624 H290"/><rect x="108" y="605" width="117" height="16" fill="#fff"/><text x="112" y="616" class="lbl">tunnel, Run Command</text>
+<path class="ln" d="M74,214 H40 V652 H290"/><rect x="56" y="657" width="134" height="16" fill="#fff"/><text x="60" y="668" class="lbl">deploy via Run Command</text>
+<path class="ln" d="M346,308 H470 V330 H600"/><rect x="356" y="289" width="65" height="16" fill="#fff"/><text x="360" y="300" class="lbl">pull image</text>
+<path class="ln" d="M346,528 H600"/><rect x="368" y="509" width="128" height="16" fill="#fff"/><text x="372" y="520" class="lbl">reads secrets at boot</text>
+<path class="ln" d="M346,638 H640"/><rect x="386" y="619" width="117" height="16" fill="#fff"/><text x="390" y="630" class="lbl">SSM agent, outbound</text>
+<path class="ln" d="M1160,320 H1184 V196"/>
+
+<text x="30" y="792" font-size="11" fill="#545B64">Persistent bootstrap stack: ECR, S3 state bucket, IAM OIDC provider and CI role. Ephemeral prod stack: everything inside the VPC, the instance role and the parameters.</text>
+<text x="30" y="808" font-size="11" fill="#545B64">Colors follow AWS architecture-diagram conventions (compute orange, storage green, security red, networking purple, management pink).</text>
+</svg>
